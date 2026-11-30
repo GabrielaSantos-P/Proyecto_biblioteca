@@ -4,9 +4,9 @@ import java.sql.SQLException;
 
 public class Conexion {
 
-    private static final String URL ="jdbc:postgresql://localhost:5432/BDControlBiblioteca";
-    private static final String USUARIO = "TU_USUARIO";
-    private static final String PASSWORD = "TU_CONTRA";
+    private static final String URL ="jdbc:postgresql://localhost:5432/ControlBDbiblioGithub";
+    private static final String USUARIO = "postgres";
+    private static final String PASSWORD = "277353";
 
     public static Connection conectar() {
         Connection con = null;
