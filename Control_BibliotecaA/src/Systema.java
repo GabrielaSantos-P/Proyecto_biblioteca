@@ -1849,7 +1849,7 @@ public class Systema extends javax.swing.JFrame {
         BTNbiblioteca2.setFont(new java.awt.Font("Amiri", 1, 14)); // NOI18N
         BTNbiblioteca2.setForeground(new java.awt.Color(255, 255, 255));
         BTNbiblioteca2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Imagenes/biblioteca-en-linea.png"))); // NOI18N
-        BTNbiblioteca2.setText("     En biblioteca   ctrl+B");
+        BTNbiblioteca2.setText("     En biblioteca   ");
         BTNbiblioteca2.setBorder(null);
         BTNbiblioteca2.setBorderPainted(false);
         BTNbiblioteca2.setContentAreaFilled(false);
