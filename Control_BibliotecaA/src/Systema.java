@@ -25,6 +25,12 @@ public class Systema extends javax.swing.JFrame {
 
     public Systema() {
         initComponents();
+        setDefaultCloseOperation(
+                javax.swing.JFrame.DO_NOTHING_ON_CLOSE
+        );
+        setSize(1200, 900);
+        setResizable(false);
+        setLocationRelativeTo(null);
         jComboBox5.insertItemAt("Todas las licenciaturas", 0);
         jComboBox5.setSelectedIndex(0);
         jTable8.setRowSelectionAllowed(true);
@@ -899,6 +905,11 @@ public class Systema extends javax.swing.JFrame {
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setTitle("BIBLIOTECA");
+        addWindowListener(new java.awt.event.WindowAdapter() {
+            public void windowClosing(java.awt.event.WindowEvent evt) {
+                formWindowClosing(evt);
+            }
+        });
 
         panelContenido.setLayout(new java.awt.CardLayout());
 
@@ -2504,6 +2515,10 @@ public class Systema extends javax.swing.JFrame {
         Actualizar.dispose();   // TODO add your handling code here:
     }//GEN-LAST:event_btnCancelarActionPerformed
 
+    private void formWindowClosing(java.awt.event.WindowEvent evt) {//GEN-FIRST:event_formWindowClosing
+        confirmarSalida();// TODO add your handling code here:
+    }//GEN-LAST:event_formWindowClosing
+
     /**
      * @param args the command line arguments
      */
@@ -2778,5 +2793,19 @@ private void limpiarCamposBusqueda() {
     jTextField25.setText("");
 
     jComboBox5.setSelectedIndex(0);
+}
+private void confirmarSalida() {
+
+    int respuesta = JOptionPane.showConfirmDialog(
+            this,
+            "¿Estás seguro de que deseas salir del sistema?",
+            "Confirmar salida",
+            JOptionPane.YES_NO_OPTION,
+            JOptionPane.QUESTION_MESSAGE
+    );
+
+    if (respuesta == JOptionPane.YES_OPTION) {
+        System.exit(0);
+    }
 }
 }
