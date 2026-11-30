@@ -1077,14 +1077,14 @@ public class Systema extends javax.swing.JFrame {
             .addGroup(alumnosLayout.createSequentialGroup()
                 .addGap(53, 53, 53)
                 .addComponent(jPanel12, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(478, Short.MAX_VALUE))
+                .addContainerGap(457, Short.MAX_VALUE))
             .addGroup(alumnosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                 .addGroup(alumnosLayout.createSequentialGroup()
                     .addContainerGap()
                     .addComponent(jLabel20)
                     .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                     .addComponent(jPanel10, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addContainerGap(480, Short.MAX_VALUE)))
+                    .addContainerGap(432, Short.MAX_VALUE)))
         );
 
         panelContenido.add(alumnos, "card7");
@@ -1270,14 +1270,14 @@ public class Systema extends javax.swing.JFrame {
                     .addComponent(jButton14)
                     .addComponent(jButton12)
                     .addComponent(jButton13))
-                .addContainerGap(595, Short.MAX_VALUE))
+                .addContainerGap(591, Short.MAX_VALUE))
             .addGroup(reportesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                 .addGroup(reportesLayout.createSequentialGroup()
                     .addContainerGap()
                     .addComponent(jLabel14)
                     .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                     .addComponent(jLabel18)
-                    .addContainerGap(929, Short.MAX_VALUE)))
+                    .addContainerGap(948, Short.MAX_VALUE)))
         );
 
         panelContenido.add(reportes, "card6");
@@ -1360,7 +1360,7 @@ public class Systema extends javax.swing.JFrame {
                     .addComponent(jButton16)
                     .addComponent(jButton17)
                     .addComponent(jButton19))
-                .addContainerGap(664, Short.MAX_VALUE))
+                .addContainerGap(683, Short.MAX_VALUE))
         );
 
         panelContenido.add(jPanel9, "card8");
@@ -1426,7 +1426,7 @@ public class Systema extends javax.swing.JFrame {
         BTNincidencia2.setFont(new java.awt.Font("Amiri", 1, 14)); // NOI18N
         BTNincidencia2.setForeground(new java.awt.Color(255, 255, 255));
         BTNincidencia2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Imagenes/investigacion.png"))); // NOI18N
-        BTNincidencia2.setText("      Incidencia");
+        BTNincidencia2.setText("      BD Alumnos");
         BTNincidencia2.setBorder(null);
         BTNincidencia2.setBorderPainted(false);
         BTNincidencia2.setContentAreaFilled(false);
@@ -1443,7 +1443,7 @@ public class Systema extends javax.swing.JFrame {
         BTNhistorial2.setFont(new java.awt.Font("Amiri", 1, 14)); // NOI18N
         BTNhistorial2.setForeground(new java.awt.Color(255, 255, 255));
         BTNhistorial2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Imagenes/historial-de-pedidos.png"))); // NOI18N
-        BTNhistorial2.setText("Historial");
+        BTNhistorial2.setText("     Historial");
         BTNhistorial2.setBorder(null);
         BTNhistorial2.setBorderPainted(false);
         BTNhistorial2.setContentAreaFilled(false);
@@ -1502,7 +1502,7 @@ public class Systema extends javax.swing.JFrame {
                 .addComponent(BTNalumnos2, javax.swing.GroupLayout.PREFERRED_SIZE, 43, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(BTNusuarios2, javax.swing.GroupLayout.PREFERRED_SIZE, 43, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(654, Short.MAX_VALUE))
+                .addContainerGap(673, Short.MAX_VALUE))
         );
 
         getContentPane().add(jPanel3, java.awt.BorderLayout.WEST);
@@ -1701,23 +1701,7 @@ String matricula = jTextField9.getText().trim();
      * @param args the command line arguments
      */
     public static void main(String args[]) {
-        
-        
-        
-        
-        
-        
-        
-      
-        
-        
-        
-        
-        
-        
-        
-        
-        
+          
         // color de acento guinda para foco y selección
         com.formdev.flatlaf.FlatLaf.setGlobalExtraDefaults(
                 java.util.Collections.singletonMap("@accentColor", "#7A1F35"));
