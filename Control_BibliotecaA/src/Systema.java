@@ -1932,31 +1932,69 @@ public class Systema extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void BTNusuarios2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BTNusuarios2ActionPerformed
+    jPanel9.setVisible(false);
+    alumnos.setVisible(false);
+    reportes.setVisible(false);
+    BDalumnos.setVisible(false);
+    historial.setVisible(false);
+    biblioteca.setVisible(false);
         cardLayout.show(panelContenido, "usuarios");
         marcarMenu(BTNusuarios2);// TODO add your handling code here:
     }//GEN-LAST:event_BTNusuarios2ActionPerformed
 
     private void BTNalumnos2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BTNalumnos2ActionPerformed
+    jPanel9.setVisible(false);
+    alumnos.setVisible(true);
+    reportes.setVisible(false);
+    BDalumnos.setVisible(false);
+    historial.setVisible(false);
+    biblioteca.setVisible(false);
         cardLayout.show(panelContenido, "alumnos");
         marcarMenu(BTNalumnos2);// TODO add your handling code here:
     }//GEN-LAST:event_BTNalumnos2ActionPerformed
 
     private void BTNreportes2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BTNreportes2ActionPerformed
+     jPanel9.setVisible(false);
+    alumnos.setVisible(false);
+    reportes.setVisible(true);
+    BDalumnos.setVisible(false);
+    historial.setVisible(false);
+    biblioteca.setVisible(false);
         cardLayout.show(panelContenido, "reportes");
         marcarMenu(BTNreportes2);// TODO add your handling code here:
     }//GEN-LAST:event_BTNreportes2ActionPerformed
 
     private void BTNincidencia2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BTNincidencia2ActionPerformed
+     jPanel9.setVisible(false);
+    alumnos.setVisible(false);
+    reportes.setVisible(false);
+    BDalumnos.setVisible(true);
+    historial.setVisible(false);
+    biblioteca.setVisible(false);
         cardLayout.show(panelContenido, "incidencia");
         marcarMenu(BTNincidencia2);// TODO add your handling code here:
     }//GEN-LAST:event_BTNincidencia2ActionPerformed
 
     private void BTNhistorial2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BTNhistorial2ActionPerformed
+    jPanel9.setVisible(false);
+    alumnos.setVisible(false);
+    reportes.setVisible(false);
+    BDalumnos.setVisible(false);
+    historial.setVisible(true);
+    biblioteca.setVisible(false);
         cardLayout.show(panelContenido, "historial");
         marcarMenu(BTNhistorial2);// TODO add your handling code here:
     }//GEN-LAST:event_BTNhistorial2ActionPerformed
 //jjhjk
     private void BTNbiblioteca2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BTNbiblioteca2ActionPerformed
+    jPanel9.setVisible(false);
+    alumnos.setVisible(false);
+    reportes.setVisible(false);
+    BDalumnos.setVisible(false);
+    historial.setVisible(false);
+    biblioteca.setVisible(true);
+        
+        
         cardLayout.show(panelContenido, "biblioteca");
         marcarMenu(BTNbiblioteca2);// TODO add your handling code here:
     }//GEN-LAST:event_BTNbiblioteca2ActionPerformed
