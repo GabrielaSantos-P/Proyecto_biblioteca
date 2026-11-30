@@ -32,9 +32,11 @@ public class Systema extends javax.swing.JFrame {
     private java.awt.CardLayout cardLayout;
     private boolean modoEdicion = false;
     private String matriculaOriginal = "";
+    private String cicloOriginal = "";
 
     public Systema() {
         initComponents();
+        jTable8.setAutoCreateRowSorter(true);
         setDefaultCloseOperation(
                 javax.swing.JFrame.DO_NOTHING_ON_CLOSE
         );
@@ -61,7 +63,7 @@ public class Systema extends javax.swing.JFrame {
 
         jTable8.setDefaultEditor(Object.class, null);
 
-        jButton26.setText("Guardar Excel");
+        jButton26.setText("Actualizar");
         setSize(1200, 900);
         setLocationRelativeTo(null);
         cardLayout = (java.awt.CardLayout) panelContenido.getLayout();
@@ -84,33 +86,50 @@ public class Systema extends javax.swing.JFrame {
         DefaultTableModel modelo = (DefaultTableModel) jTable8.getModel();
         modelo.setRowCount(0);
 
-        String sql = "SELECT a.matricula, a.nombres, a.apellido_paterno, a.apellido_materno, "
-                   + "COALESCE(l.nombre_licenciatura, a.id_licenciatura) AS licenciatura, "
-                   + "COALESCE(i.grupo, '') AS grupo "
-                   + "FROM privados.alumno a "
-                   + "LEFT JOIN privados.licenciatura l ON a.id_licenciatura = l.id_licenciatura "
-                   + "LEFT JOIN privados.inscripcion i ON a.matricula = i.matricula "
-                   + "ORDER BY a.matricula ASC";
+        String sql = "SELECT a.matricula, a.nombres, "
+                + "a.apellido_paterno, a.apellido_materno, "
+                + "l.nombre_licenciatura AS licenciatura, "
+                + "c.nombre_ciclo AS ciclo, "
+                + "COALESCE(i.grupo, '') AS grupo "
+                + "FROM privados.alumno a "
+                + "LEFT JOIN privados.licenciatura l "
+                + "ON a.id_licenciatura = l.id_licenciatura "
+                + "LEFT JOIN privados.inscripcion i "
+                + "ON a.matricula = i.matricula "
+                + "LEFT JOIN privados.ciclo c "
+                + "ON i.id_ciclo = c.id_ciclo "
+                + "WHERE a.activo = TRUE "
+                + "ORDER BY a.matricula ASC";
 
         try (Connection con = Conexion.conectar()) {
             if (con == null) {
                 return;
             }
-            try (PreparedStatement ps = con.prepareStatement(sql);
-                 ResultSet rs = ps.executeQuery()) {
+            try (PreparedStatement ps = con.prepareStatement(sql); ResultSet rs = ps.executeQuery()) {
 
                 int columnas = modelo.getColumnCount();
                 while (rs.next()) {
                     Object[] fila = new Object[columnas];
-                    if (columnas > 0) fila[0] = rs.getString("matricula");
-                    if (columnas > 1) fila[1] = rs.getString("nombres");
-                    if (columnas > 2) fila[2] = rs.getString("apellido_paterno");
-                    if (columnas > 3) fila[3] = rs.getString("apellido_materno");
-                    if (columnas > 4) fila[4] = rs.getString("licenciatura");
-                    if (columnas == 6) {
-                        fila[5] = rs.getString("grupo");
-                    } else if (columnas >= 7) {
-                        fila[5] = "";
+                    if (columnas > 0) {
+                        fila[0] = rs.getString("matricula");
+                    }
+                    if (columnas > 1) {
+                        fila[1] = rs.getString("nombres");
+                    }
+                    if (columnas > 2) {
+                        fila[2] = rs.getString("apellido_paterno");
+                    }
+                    if (columnas > 3) {
+                        fila[3] = rs.getString("apellido_materno");
+                    }
+                    if (columnas > 4) {
+                        fila[4] = rs.getString("licenciatura");
+                    }
+                    if (columnas >= 6) {
+                        fila[5] = rs.getString("ciclo");
+                    }
+
+                    if (columnas >= 7) {
                         fila[6] = rs.getString("grupo");
                     }
                     modelo.addRow(fila);
@@ -1299,8 +1318,8 @@ public class Systema extends javax.swing.JFrame {
         jButton9.setBackground(new java.awt.Color(74, 18, 32));
         jButton9.setFont(new java.awt.Font("Amiri", 0, 18)); // NOI18N
         jButton9.setForeground(new java.awt.Color(255, 255, 255));
-        jButton9.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Imagenes/actualizar-flecha.png"))); // NOI18N
-        jButton9.setText("Actualizar");
+        jButton9.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Imagenes/editar (1).png"))); // NOI18N
+        jButton9.setText("Editar");
         jButton9.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 jButton9ActionPerformed(evt);
@@ -1379,8 +1398,8 @@ public class Systema extends javax.swing.JFrame {
         jButton26.setBackground(new java.awt.Color(74, 18, 32));
         jButton26.setFont(new java.awt.Font("Amiri", 0, 18)); // NOI18N
         jButton26.setForeground(new java.awt.Color(255, 255, 255));
-        jButton26.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Imagenes/impresora.png"))); // NOI18N
-        jButton26.setText("Imprimir");
+        jButton26.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Imagenes/actualizar-flecha.png"))); // NOI18N
+        jButton26.setText("Actualizar");
         jButton26.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 jButton26ActionPerformed(evt);
@@ -1941,22 +1960,32 @@ public class Systema extends javax.swing.JFrame {
         cardLayout.show(panelContenido, "biblioteca");
         marcarMenu(BTNbiblioteca2);// TODO add your handling code here:
     }//GEN-LAST:event_BTNbiblioteca2ActionPerformed
-private String obtenerCodigoLicenciatura(String carrera) {
+    private String obtenerCodigoLicenciatura(String carrera) {
         switch (carrera) {
-            case "Administración Pública": return "AP";
-            case "Ciencias Biomédicas": return "CB";
-            case "Ciencias Empresariales": return "CE";
-            case "Enfermería": return "ENF";
-            case "Gobierno y Desarrollo Municipal (Administración Municipal)": return "GDM";
-            case "Informática": return "INF";
-            case "Medicina": return "MED";
-            case "Nutrición": return "NUT";
-            case "Odontología": return "ODO";
-            default: return carrera.length() > 30 ? carrera.substring(0, 30) : carrera;
+            case "Administración Pública":
+                return "AP";
+            case "Ciencias Biomédicas":
+                return "CB";
+            case "Ciencias Empresariales":
+                return "CE";
+            case "Enfermería":
+                return "ENF";
+            case "Gobierno y Desarrollo Municipal (Administración Municipal)":
+                return "GDM";
+            case "Informática":
+                return "INF";
+            case "Medicina":
+                return "MED";
+            case "Nutrición":
+                return "NUT";
+            case "Odontología":
+                return "ODO";
+            default:
+                return carrera.length() > 30 ? carrera.substring(0, 30) : carrera;
         }
     }
     private void jButton20ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton20ActionPerformed
-String carrera = jComboBox4.getSelectedItem() != null ? jComboBox4.getSelectedItem().toString() : "";
+        String carrera = jComboBox4.getSelectedItem() != null ? jComboBox4.getSelectedItem().toString() : "";
         String semestreGrupo = jTextField21.getText().trim();
 
         if (semestreGrupo.isEmpty()) {
@@ -1984,17 +2013,15 @@ String carrera = jComboBox4.getSelectedItem() != null ? jComboBox4.getSelectedIt
         String sqlLic = "INSERT INTO privados.licenciatura (id_licenciatura, nombre_licenciatura) VALUES (?, ?) ON CONFLICT (id_licenciatura) DO NOTHING";
         String sqlCiclo = "INSERT INTO privados.ciclo (id_ciclo, nombre_ciclo) VALUES (?, ?) ON CONFLICT (id_ciclo) DO NOTHING";
         String sqlAlumno = "INSERT INTO privados.alumno (matricula, nombres, apellido_paterno, apellido_materno, id_licenciatura) "
-                         + "VALUES (?, ?, ?, ?, ?) "
-                         + "ON CONFLICT (matricula) DO UPDATE SET "
-                         + "nombres = EXCLUDED.nombres, apellido_paterno = EXCLUDED.apellido_paterno, "
-                         + "apellido_materno = EXCLUDED.apellido_materno, id_licenciatura = EXCLUDED.id_licenciatura";
+                + "VALUES (?, ?, ?, ?, ?) "
+                + "ON CONFLICT (matricula) DO UPDATE SET "
+                + "nombres = EXCLUDED.nombres, apellido_paterno = EXCLUDED.apellido_paterno, "
+                + "apellido_materno = EXCLUDED.apellido_materno, id_licenciatura = EXCLUDED.id_licenciatura";
         String sqlInscripcion = "INSERT INTO privados.inscripcion (matricula, id_ciclo, grupo) "
-                              + "VALUES (?, ?, ?) "
-                              + "ON CONFLICT (matricula, id_ciclo) DO UPDATE SET grupo = EXCLUDED.grupo";
+                + "VALUES (?, ?, ?) "
+                + "ON CONFLICT (matricula, id_ciclo) DO UPDATE SET grupo = EXCLUDED.grupo";
 
-        try (FileInputStream fis = new FileInputStream(archivoExcel);
-             Workbook libro = WorkbookFactory.create(fis);
-             Connection con = Conexion.conectar()) {
+        try (FileInputStream fis = new FileInputStream(archivoExcel); Workbook libro = WorkbookFactory.create(fis); Connection con = Conexion.conectar()) {
 
             if (con == null) {
                 JOptionPane.showMessageDialog(this, "No se pudo conectar con la base de datos.", "Error de conexión", JOptionPane.ERROR_MESSAGE);
@@ -2003,10 +2030,7 @@ String carrera = jComboBox4.getSelectedItem() != null ? jComboBox4.getSelectedIt
 
             con.setAutoCommit(false); // Inserta los 800 registros en una sola transacción rápida
 
-            try (PreparedStatement psLic = con.prepareStatement(sqlLic);
-                 PreparedStatement psCiclo = con.prepareStatement(sqlCiclo);
-                 PreparedStatement psAlumno = con.prepareStatement(sqlAlumno);
-                 PreparedStatement psInsc = con.prepareStatement(sqlInscripcion)) {
+            try (PreparedStatement psLic = con.prepareStatement(sqlLic); PreparedStatement psCiclo = con.prepareStatement(sqlCiclo); PreparedStatement psAlumno = con.prepareStatement(sqlAlumno); PreparedStatement psInsc = con.prepareStatement(sqlInscripcion)) {
 
                 psLic.setString(1, idLicenciatura);
                 psLic.setString(2, carrera);
@@ -2022,7 +2046,9 @@ String carrera = jComboBox4.getSelectedItem() != null ? jComboBox4.getSelectedIt
 
                 for (int i = 1; i <= hoja.getLastRowNum(); i++) { // Empieza en 1 para saltar los encabezados
                     Row fila = hoja.getRow(i);
-                    if (fila == null) continue;
+                    if (fila == null) {
+                        continue;
+                    }
 
                     String matricula = formateador.formatCellValue(fila.getCell(0)).trim();
                     String nombres = formateador.formatCellValue(fila.getCell(1)).trim();
@@ -2304,6 +2330,9 @@ String carrera = jComboBox4.getSelectedItem() != null ? jComboBox4.getSelectedIt
     }//GEN-LAST:event_jButton28ActionPerformed
 
     private void jButton26ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton26ActionPerformed
+        limpiarCamposBusqueda();
+        cargarTablaAlumnos();
+        jTable8.clearSelection();
         // TODO add your handling code here:
     }//GEN-LAST:event_jButton26ActionPerformed
 
@@ -2405,21 +2434,32 @@ String carrera = jComboBox4.getSelectedItem() != null ? jComboBox4.getSelectedIt
         txtGrupo.setText(java.util.Objects.toString(
                 jTable8.getValueAt(fila, 6), ""));
 
+        cargarCiclos();
+
+        cmbCiclo.removeAllItems();
+
+        for (int i = 0; i < jComboBox1.getItemCount(); i++) {
+            cmbCiclo.addItem(jComboBox1.getItemAt(i));
+        }
+
         cmbCiclo.setSelectedIndex(-1);
 
         String ciclo = java.util.Objects.toString(
-                jTable8.getValueAt(fila, 5), "");
+                jTable8.getValueAt(fila, 5), "").trim();
 
         for (int i = 0; i < cmbCiclo.getItemCount(); i++) {
 
             String elemento = cmbCiclo.getItemAt(i);
 
-            if (elemento.endsWith(" - " + ciclo)) {
+            String[] partes = elemento.split(" - ", 2);
+
+            if (partes.length == 2
+                    && partes[1].trim().equalsIgnoreCase(ciclo)) {
+
                 cmbCiclo.setSelectedIndex(i);
                 break;
             }
         }
-
         String sql = "SELECT id_credencial FROM privados.alumno "
                 + "WHERE matricula = ?";
 
@@ -2453,6 +2493,15 @@ String carrera = jComboBox4.getSelectedItem() != null ? jComboBox4.getSelectedIt
             return;
         }
 
+        if (cmbCiclo.getSelectedItem() == null) {
+            JOptionPane.showMessageDialog(this,
+                    "No se encontró el ciclo original del alumno.");
+            return;
+        }
+
+        cicloOriginal = cmbCiclo.getSelectedItem()
+                .toString().split(" - ", 2)[0].trim();
+
         txtMatricula.setEditable(false);
         modoEdicion = true;
 
@@ -2465,170 +2514,154 @@ String carrera = jComboBox4.getSelectedItem() != null ? jComboBox4.getSelectedIt
     }//GEN-LAST:event_jButton9ActionPerformed
 
     private void btnGuardarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnGuardarActionPerformed
-       String matricula = txtMatricula.getText().trim();
-    String nombre = txtNombre.getText().trim();
-    String paterno = txtPaterno.getText().trim();
-    String materno = txtMaterno.getText().trim();
-    String grupo = txtGrupo.getText().trim();
-    String credencial = txtCredencial.getText().trim();
 
-    String carrera = cmbLicenciatura.getSelectedItem() == null
-            ? "" : cmbLicenciatura.getSelectedItem().toString();
+        String matricula = txtMatricula.getText().trim();
+        String nombre = txtNombre.getText().trim();
+        String paterno = txtPaterno.getText().trim();
+        String materno = txtMaterno.getText().trim();
+        String grupo = txtGrupo.getText().trim();
+        String credencial = txtCredencial.getText().trim();
 
-    String ciclo = cmbCiclo.getSelectedItem() == null
-            ? "" : cmbCiclo.getSelectedItem().toString();
+        String carrera = cmbLicenciatura.getSelectedItem() == null
+                ? "" : cmbLicenciatura.getSelectedItem().toString();
 
-    // Validar campos obligatorios
-    if (matricula.isEmpty() || nombre.isEmpty()
-            || paterno.isEmpty() || grupo.isEmpty()
-            || credencial.isEmpty() || carrera.isEmpty()
-            || ciclo.isEmpty()) {
+        String ciclo = cmbCiclo.getSelectedItem() == null
+                ? "" : cmbCiclo.getSelectedItem().toString();
 
-        JOptionPane.showMessageDialog(Actualizar,
-                "Completa todos los campos obligatorios.");
-        return;
-    }
+        // Validar campos obligatorios
+        if (matricula.isEmpty() || nombre.isEmpty()
+                || paterno.isEmpty() || grupo.isEmpty()
+                || credencial.isEmpty() || carrera.isEmpty()
+                || ciclo.isEmpty()) {
 
-    String idCiclo = ciclo.split(" - ", 2)[0].trim();
-
-    String sqlCarrera =
-            "SELECT id_licenciatura FROM privados.licenciatura "
-            + "WHERE nombre_licenciatura = ?";
-
-    String sqlAlumno =
-            "UPDATE privados.alumno SET "
-            + "nombres = ?, "
-            + "apellido_paterno = ?, "
-            + "apellido_materno = ?, "
-            + "id_licenciatura = ?, "
-            + "id_credencial = ? "
-            + "WHERE matricula = ?";
-
-    String sqlInscripcion =
-            "UPDATE privados.inscripcion SET grupo = ? "
-            + "WHERE matricula = ? AND id_ciclo = ?";
-
-    String sqlNuevaInscripcion =
-            "INSERT INTO privados.inscripcion "
-            + "(matricula, id_ciclo, grupo) VALUES (?, ?, ?)";
-
-    try (Connection con = Conexion.conectar()) {
-
-        if (con == null) {
             JOptionPane.showMessageDialog(Actualizar,
-                    "No se pudo conectar con la base de datos.");
+                    "Completa todos los campos obligatorios.");
             return;
         }
 
-        con.setAutoCommit(false);
+        String idCiclo = ciclo.split(" - ", 2)[0].trim();
 
-        try {
+        String sqlCarrera
+                = "SELECT id_licenciatura FROM privados.licenciatura "
+                + "WHERE nombre_licenciatura = ?";
 
-            String idLicenciatura = null;
+        String sqlAlumno
+                = "UPDATE privados.alumno SET "
+                + "nombres = ?, "
+                + "apellido_paterno = ?, "
+                + "apellido_materno = ?, "
+                + "id_licenciatura = ?, "
+                + "id_credencial = ? "
+                + "WHERE matricula = ?";
 
-            // Obtener ID de licenciatura
-            try (PreparedStatement ps =
-                    con.prepareStatement(sqlCarrera)) {
+        String sqlInscripcion
+                = "UPDATE privados.inscripcion "
+                + "SET grupo = ?, id_ciclo = ? "
+                + "WHERE matricula = ? AND id_ciclo = ?";
 
-                ps.setString(1, carrera);
+        try (Connection con = Conexion.conectar()) {
 
-                try (ResultSet rs = ps.executeQuery()) {
-                    if (rs.next()) {
-                        idLicenciatura =
-                                rs.getString("id_licenciatura");
+            if (con == null) {
+                JOptionPane.showMessageDialog(Actualizar,
+                        "No se pudo conectar con la base de datos.");
+                return;
+            }
+
+            con.setAutoCommit(false);
+
+            try {
+
+                String idLicenciatura = null;
+
+                // Obtener ID de licenciatura
+                try (PreparedStatement ps
+                        = con.prepareStatement(sqlCarrera)) {
+
+                    ps.setString(1, carrera);
+
+                    try (ResultSet rs = ps.executeQuery()) {
+                        if (rs.next()) {
+                            idLicenciatura
+                                    = rs.getString("id_licenciatura");
+                        }
                     }
                 }
-            }
 
-            if (idLicenciatura == null) {
-                throw new SQLException(
-                        "No se encontró la licenciatura.");
-            }
-
-            // Actualizar datos personales
-            try (PreparedStatement ps =
-                    con.prepareStatement(sqlAlumno)) {
-
-                ps.setString(1, nombre);
-                ps.setString(2, paterno);
-                ps.setString(3, materno);
-                ps.setString(4, idLicenciatura);
-                ps.setString(5, credencial);
-                ps.setString(6, matricula);
-
-                if (ps.executeUpdate() != 1) {
+                if (idLicenciatura == null) {
                     throw new SQLException(
-                            "No se pudo actualizar el alumno.");
+                            "No se encontró la licenciatura.");
                 }
-            }
 
-            // Actualizar inscripción
-            int filasActualizadas;
+                // Actualizar datos personales
+                try (PreparedStatement ps
+                        = con.prepareStatement(sqlAlumno)) {
 
-            try (PreparedStatement ps =
-                    con.prepareStatement(sqlInscripcion)) {
+                    ps.setString(1, nombre);
+                    ps.setString(2, paterno);
+                    ps.setString(3, materno);
+                    ps.setString(4, idLicenciatura);
+                    ps.setString(5, credencial);
+                    ps.setString(6, matricula);
 
-                ps.setString(1, grupo);
-                ps.setString(2, matricula);
-                ps.setString(3, idCiclo);
+                    if (ps.executeUpdate() != 1) {
+                        throw new SQLException(
+                                "No se pudo actualizar el alumno.");
+                    }
+                }
+                try (PreparedStatement ps
+                        = con.prepareStatement(sqlInscripcion)) {
 
-                filasActualizadas = ps.executeUpdate();
-            }
-
-            // Registrar inscripción si el ciclo es nuevo
-            if (filasActualizadas == 0) {
-
-                try (PreparedStatement ps =
-                        con.prepareStatement(sqlNuevaInscripcion)) {
-
-                    ps.setString(1, matricula);
+                    ps.setString(1, grupo);
                     ps.setString(2, idCiclo);
-                    ps.setString(3, grupo);
+                    ps.setString(3, matriculaOriginal);
+                    ps.setString(4, cicloOriginal);
 
-                    ps.executeUpdate();
+                    if (ps.executeUpdate() != 1) {
+                        throw new SQLException(
+                                "No se pudo actualizar la inscripción original.");
+                    }
                 }
-            }
+                // Confirmar cambios en PostgreSQL
+                con.commit();
 
-            // Confirmar cambios en PostgreSQL
-            con.commit();
+            } catch (SQLException e) {
+
+                con.rollback();
+
+                JOptionPane.showMessageDialog(Actualizar,
+                        "Error al actualizar: " + e.getMessage(),
+                        "Error SQL",
+                        JOptionPane.ERROR_MESSAGE);
+
+                return;
+            }
 
         } catch (SQLException e) {
 
-            con.rollback();
-
             JOptionPane.showMessageDialog(Actualizar,
-                    "Error al actualizar: " + e.getMessage(),
-                    "Error SQL",
+                    "Error de conexión: " + e.getMessage(),
+                    "Error",
                     JOptionPane.ERROR_MESSAGE);
 
             return;
         }
 
-    } catch (SQLException e) {
+        // Cerrar ventana de edición
+        Actualizar.setVisible(false);
 
-        JOptionPane.showMessageDialog(Actualizar,
-                "Error de conexión: " + e.getMessage(),
-                "Error",
-                JOptionPane.ERROR_MESSAGE);
+        // Restablecer modo de edición
+        modoEdicion = false;
+        matriculaOriginal = "";
+        cicloOriginal = "";
 
-        return;
-    }
+        // Recargar tabla de alumnos
+        cargarTablaAlumnos();
 
-    // Cerrar ventana de edición
-    Actualizar.setVisible(false);
+        // Limpiar campos de búsqueda
+        limpiarCamposBusqueda();
 
-    // Restablecer modo de edición
-    modoEdicion = false;
-    matriculaOriginal = "";
-
-    // Recargar tabla de alumnos
-    cargarTablaAlumnos();
-
-    // Limpiar campos de búsqueda
-    limpiarCamposBusqueda();
-
-    JOptionPane.showMessageDialog(this,
-            "Alumno actualizado correctamente."); // TODO add your handling code here:
+        JOptionPane.showMessageDialog(this,
+                "Alumno actualizado correctamente."); // TODO add your handling code here:
     }//GEN-LAST:event_btnGuardarActionPerformed
 
     private void txtMatriculaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtMatriculaActionPerformed
@@ -2912,26 +2945,27 @@ String carrera = jComboBox4.getSelectedItem() != null ? jComboBox4.getSelectedIt
     // End of variables declaration//GEN-END:variables
 private void limpiarCamposBusqueda() {
 
-    jTextField6.setText("");
-    jTextField20.setText("");
-    jTextField22.setText("");
-    jTextField27.setText("");
-    jTextField25.setText("");
+        jTextField6.setText("");
+        jTextField20.setText("");
+        jTextField22.setText("");
+        jTextField27.setText("");
+        jTextField25.setText("");
 
-    jComboBox5.setSelectedIndex(0);
-}
-private void confirmarSalida() {
-
-    int respuesta = JOptionPane.showConfirmDialog(
-            this,
-            "¿Estás seguro de que deseas salir del sistema?",
-            "Confirmar salida",
-            JOptionPane.YES_NO_OPTION,
-            JOptionPane.QUESTION_MESSAGE
-    );
-
-    if (respuesta == JOptionPane.YES_OPTION) {
-        System.exit(0);
+        jComboBox5.setSelectedIndex(0);
     }
-}
+
+    private void confirmarSalida() {
+
+        int respuesta = JOptionPane.showConfirmDialog(
+                this,
+                "¿Estás seguro de que deseas salir del sistema?",
+                "Confirmar salida",
+                JOptionPane.YES_NO_OPTION,
+                JOptionPane.QUESTION_MESSAGE
+        );
+
+        if (respuesta == JOptionPane.YES_OPTION) {
+            System.exit(0);
+        }
+    }
 }
