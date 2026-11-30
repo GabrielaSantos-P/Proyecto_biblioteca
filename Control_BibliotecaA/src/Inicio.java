@@ -1,6 +1,8 @@
 
 import java.sql.Connection;
 import java.sql.SQLException;
+import javax.swing.JOptionPane;
+import javax.swing.DefaultComboBoxModel;
 
 /*
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
@@ -47,6 +49,7 @@ public class Inicio extends javax.swing.JFrame {
         jLabel6 = new javax.swing.JLabel();
         jLabel8 = new javax.swing.JLabel();
         Contraseña = new javax.swing.JPasswordField();
+        CboxRol = new javax.swing.JComboBox<>();
 
         jLabel9.setFont(new java.awt.Font("STXihei", 1, 24)); // NOI18N
         jLabel9.setForeground(new java.awt.Color(111, 17, 32));
@@ -135,9 +138,11 @@ public class Inicio extends javax.swing.JFrame {
             .addGroup(jPanel1Layout.createSequentialGroup()
                 .addGap(32, 32, 32)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(jLabel6, javax.swing.GroupLayout.PREFERRED_SIZE, 316, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 209, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addContainerGap(63, Short.MAX_VALUE))
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 264, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(0, 0, Short.MAX_VALUE))
+                    .addComponent(jLabel6, javax.swing.GroupLayout.DEFAULT_SIZE, 373, Short.MAX_VALUE))
+                .addContainerGap())
             .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                 .addGroup(jPanel1Layout.createSequentialGroup()
                     .addGap(29, 29, 29)
@@ -164,6 +169,8 @@ public class Inicio extends javax.swing.JFrame {
 
         Contraseña.setFont(new java.awt.Font("Amiri", 0, 14)); // NOI18N
 
+        CboxRol.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Selecciona:", "Administrador", "Bibliotecario", "Alumno" }));
+
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
@@ -173,13 +180,14 @@ public class Inicio extends javax.swing.JFrame {
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                        .addComponent(jLabel8, javax.swing.GroupLayout.PREFERRED_SIZE, 214, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addComponent(Usuario)
-                        .addComponent(BTNIngresar, javax.swing.GroupLayout.DEFAULT_SIZE, 358, Short.MAX_VALUE)
+                        .addComponent(BTNIngresar, javax.swing.GroupLayout.DEFAULT_SIZE, 385, Short.MAX_VALUE)
                         .addComponent(jLabel4, javax.swing.GroupLayout.PREFERRED_SIZE, 105, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addComponent(Contraseña))
-                    .addComponent(jLabel3, javax.swing.GroupLayout.PREFERRED_SIZE, 71, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jLabel8, javax.swing.GroupLayout.PREFERRED_SIZE, 214, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jLabel2, javax.swing.GroupLayout.PREFERRED_SIZE, 288, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addComponent(Contraseña)
+                        .addComponent(jLabel3, javax.swing.GroupLayout.PREFERRED_SIZE, 71, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(jLabel2, javax.swing.GroupLayout.PREFERRED_SIZE, 288, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(CboxRol, javax.swing.GroupLayout.PREFERRED_SIZE, 165, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
@@ -187,9 +195,11 @@ public class Inicio extends javax.swing.JFrame {
             .addGroup(layout.createSequentialGroup()
                 .addGap(25, 25, 25)
                 .addComponent(jLabel8)
+                .addGap(44, 44, 44)
+                .addComponent(CboxRol, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(18, 18, 18)
                 .addComponent(jLabel2)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(jLabel3)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(Usuario, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -213,22 +223,57 @@ public class Inicio extends javax.swing.JFrame {
     }//GEN-LAST:event_UsuarioActionPerformed
 
     private void BTNIngresarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BTNIngresarActionPerformed
-      
-    String usuario = Usuario.getText();
-    String contraseña = new String(Contraseña.getPassword());
+        String rol = CboxRol.getSelectedItem().toString();
+        String usuario = Usuario.getText();
+        String contraseña = new String(Contraseña.getPassword());
 
-    if (usuario.equals("admin") && contraseña.equals("1234")) {
+        boolean acceso = false;
 
-        Systema ventana = new Systema();
-        ventana.setVisible(true);
-        this.dispose();
+        
+        if (rol.equals("Administrador")) {
 
-    } else {
-        javax.swing.JOptionPane.showMessageDialog(
-            this,
-            "Usuario o contraseña incorrectos"
-        );
-    }   
+            if (usuario.equals("admin") && contraseña.equals("1234")) {
+                acceso = true;
+            }
+        }
+
+        
+        else if (rol.equals("Bibliotecario")) {
+
+            if (usuario.equals("biblio") && contraseña.equals("1234")) {
+                acceso = true;
+            }
+        }
+
+        else if (rol.equals("Alumno")) {
+
+            if (usuario.equals("alumno") && contraseña.equals("1234")) {
+                acceso = true;
+            }
+        }
+
+        
+        if (acceso) {
+
+            Systema ventana = new Systema();
+
+            
+            ventana.configurarRol(rol);
+
+            ventana.setLocationRelativeTo(null);
+            ventana.setVisible(true);
+
+            
+            this.dispose();
+
+        } else {
+
+            JOptionPane.showMessageDialog(this,
+                    "Usuario o contraseña incorrectos");
+
+            Contraseña.setText("");
+        }
+    
 
 Connection con = Conexion.conectar();
 
@@ -291,6 +336,7 @@ Connection con = Conexion.conectar();
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton BTNIngresar;
+    private javax.swing.JComboBox<String> CboxRol;
     private javax.swing.JPasswordField Contraseña;
     private javax.swing.JTextField Usuario;
     private javax.swing.JFrame jFrame1;

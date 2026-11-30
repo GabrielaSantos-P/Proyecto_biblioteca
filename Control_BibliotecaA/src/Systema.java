@@ -2953,6 +2953,67 @@ private void limpiarCamposBusqueda() {
 
         jComboBox5.setSelectedIndex(0);
     }
+public void configurarRol(String rol) {
+
+    
+    BTNusuarios2.setVisible(false);
+    BTNalumnos2.setVisible(false);
+    BTNreportes2.setVisible(false);
+    BTNincidencia2.setVisible(false);
+    BTNhistorial2.setVisible(false);
+    BTNbiblioteca2.setVisible(false);
+
+    
+    jPanel9.setVisible(false);
+    alumnos.setVisible(false);
+    reportes.setVisible(false);
+    BDalumnos.setVisible(false);
+    historial.setVisible(false);
+    biblioteca.setVisible(false);
+
+   
+    if (rol.equals("Administrador")) {
+
+        
+        BTNalumnos2.setVisible(true);
+        BTNreportes2.setVisible(true);
+        BTNincidencia2.setVisible(true);
+        BTNhistorial2.setVisible(true);
+        BTNbiblioteca2.setVisible(true);
+
+        historial.setVisible(true);
+        alumnos.setVisible(true);
+        BDalumnos.setVisible(true);
+        biblioteca.setVisible(true);
+        reportes.setVisible(true);
+
+    }
+
+    
+    else if (rol.equals("Bibliotecario")) {
+
+       
+        BTNhistorial2.setVisible(true);
+        BTNbiblioteca2.setVisible(true);
+
+        historial.setVisible(true);
+        biblioteca.setVisible(true);
+        
+
+    }
+
+    
+    else if (rol.equals("Alumno")) {
+
+        BTNbiblioteca2.setVisible(true);
+
+        biblioteca.setVisible(true);
+    }
+
+   
+    jPanel3.revalidate();
+    jPanel3.repaint();
+}
 
     private void confirmarSalida() {
 

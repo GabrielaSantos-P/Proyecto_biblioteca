@@ -1210,7 +1210,7 @@
                           <Component id="jLabel20" min="-2" max="-2" attributes="0"/>
                           <EmptySpace type="unrelated" max="-2" attributes="0"/>
                           <Component id="jPanel10" min="-2" max="-2" attributes="0"/>
-                          <EmptySpace pref="1807" max="32767" attributes="0"/>
+                          <EmptySpace pref="1848" max="32767" attributes="0"/>
                       </Group>
                   </Group>
               </Group>
@@ -2207,7 +2207,7 @@
                               <Component id="jLabel18" alignment="0" min="-2" pref="150" max="-2" attributes="0"/>
                               <Component id="jLabel14" alignment="0" min="-2" pref="388" max="-2" attributes="0"/>
                           </Group>
-                          <EmptySpace pref="584" max="32767" attributes="0"/>
+                          <EmptySpace pref="594" max="32767" attributes="0"/>
                       </Group>
                   </Group>
               </Group>
@@ -2235,7 +2235,7 @@
                           <Component id="jButton12" alignment="3" min="-2" max="-2" attributes="0"/>
                           <Component id="jButton13" alignment="3" min="-2" max="-2" attributes="0"/>
                       </Group>
-                      <EmptySpace pref="2071" max="32767" attributes="0"/>
+                      <EmptySpace pref="2089" max="32767" attributes="0"/>
                   </Group>
                   <Group type="103" rootIndex="1" groupAlignment="0" attributes="0">
                       <Group type="102" attributes="0">
